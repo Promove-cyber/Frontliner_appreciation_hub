@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontliner Appreciation Hub - UAE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #0A1628;
+            --secondary: #D4AF37;
+            --accent-red: #C8102E;
+            --accent-green: #009639;
+            --white: #FFFFFF;
+            --light-bg: #F5F7FA;
+            --card-bg: #0D1E36;
+            --text-light: #E8E8E8;
+        }
+
+        .light-mode {
+            --primary: #F5F7FA;
+            --card-bg: #FFFFFF;
+            --text-light: #1A1A2E;
+            --light-bg: #E8E8E8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text-light);
+            transition: all 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        body.light-mode {
+            background: var(--primary);
+            color: #1A1A2E;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .accent-text {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        .light-mode nav {
+            background: rgba(245, 247, 250, 0.95);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--secondary), #FFD700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .light-mode .nav-links a {
+            color: #1A1A2E;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--primary) 0%, #0D1E36 100%);
+        }
+
+        .light-mode #hero {
+            background: linear-gradient(180deg, #F5F7FA 0%, #E8E8E8 100%);
+        }
+
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .skyline {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(180deg, transparent 0%, rgba(10, 22, 40, 0.8) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .building {
+            width: 30px;
+            background: linear-gradient(180deg, #0D1E36 0%, var(--primary) 100%);
+            border-top: 2px solid var(--secondary);
+            animation: skylineGlow 3s ease-in-out infinite;
+        }
+
+        .building:nth-child(1) { height: 80px; animation-delay: 0s; }
+        .building:nth-child(2) { height: 120px; animation-delay: 0.5s; }
+        .building:nth-child(3) { height: 60px; animation-delay: 1s; }
+        .building:nth-child(4) { height: 100px; animation-delay: 1.5s; }
+        .building:nth-child(5) { height: 140px; animation-delay: 2s; }
+        .building:nth-child(6) { height: 90px; animation-delay: 2.5s; }
+        .building:nth-child(7) { height: 110px; animation-delay: 0.3s; }
+        .building:nth-child(8) { height: 70px; animation-delay: 0.8s; }
+        .building:nth-child(9) { height: 130px; animation-delay: 1.3s; }
+        .building:nth-child(10) { height: 85px; animation-delay: 1.8s; }
+
+        @keyframes skylineGlow {
+            0%, 100% { border-color: var(--secondary); }
+            50% { border-color: #FFD700; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--secondary), #FFD700, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .typewriter {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid var(--secondary);
+            animation: typing 3s steps(30) forwards, blink 0.7s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .cta-btn {
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, var(--secondary), #FFD700);
+            color: var(--primary);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            min-height: 100vh;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* Thank You Wall */
+        #wall {
+            background: linear-gradient(180deg, #0D1E36 0%, var(--primary) 100%);
+        }
+
+        .light-mode #wall {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 100%);
+        }
+
+        .wall-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .appreciation-card {
+            background: var(--card-bg);
+            border: 2px solid var(--secondary);
+            border-radius: 15px;
+            padding: 1.5rem;
+            animation: float 4s ease-in-out infinite;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .appreciation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-author {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-message {
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .wall-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background: var(--primary);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .light-mode .form-group input,
+        .light-mode .form-group textarea {
+            background: #F5F7FA;
+            color: #1A1A2E;
+            border-color: #DDD;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 0.3rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--secondary), #FFD700);
+            color: var(--primary);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            transform: scale(1.02);
+        }
+
+        /* Frontliner Facts */
+        #facts {
+            background: var(--primary);
+        }
+
+        .light-mode #facts {
+            background: #F5F7FA;
+        }
+
+        .flip-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .flip-card {
+            background: transparent;
+            width: 100%;
+            height: 250px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner,
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .flip-card-front {
+            background: var(--card-bg);
+        }
+
+        .light-mode .flip-card-front {
+            background: #FFFFFF;
+        }
+
+        .flip-card-front i {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .flip-card-front h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--secondary), #FFD700);
+            transform: rotateY(180deg);
+            color: var(--primary);
+        }
+
+        .flip-card-back h4 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .flip-card-back p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Emergency Roles */
+        #roles {
+            background: linear-gradient(180deg, var(--primary) 0%, #0D1E36 100%);
+        }
+
+        .light-mode #roles {
+            background: linear-gradient(180deg, #F5F7FA 0%, #E8E8E8 100%);
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .role-card {
+            background: var(--card-bg);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .role-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary), #FFD700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .role-icon i {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .role-card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .role-card p {
+            color: #AAA;
+            font-size: 0.9rem;
+        }
+
+        .explore-btn {
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .explore-btn:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .light-mode .modal-content {
+            background: #FFFFFF;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .modal-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-section h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-section ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .modal-section li::before {
+            content: '★';
+            color: var(--secondary);
+            margin-right: 0.5rem;
+        }
+
+        /* Quiz Section */
+        #quiz {
+            background: linear-gradient(180deg, #0D1E36 0%, var(--primary) 100%);
+        }
+
+        .light-mode #quiz {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 100%);
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .light-mode .quiz-container {
+            background: #FFFFFF;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), #FFD700);
+            transition: width 0.5s ease;
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .light-mode .question {
+            color: #1A1A2E;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            padding: 1rem;
+            background: var(--primary);
+            border: 2px solid #444;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--white);
+        }
+
+        .light-mode .option {
+            background: #F5F7FA;
+            color: #1A1A2E;
+            border-color: #DDD;
+        }
+
+        .option:hover {
+            border-color: var(--secondary);
+        }
+
+        .option.selected {
+            border-color: var(--secondary);
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: rgba(0, 150, 57, 0.2);
+        }
+
+        .option.wrong {
+            border-color: var(--accent-red);
+            background: rgba(200, 16, 46, 0.2);
+        }
+
+        .next-btn {
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: var(--secondary);
+            color: var(--primary);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .next-btn:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .results {
+            text-align: center;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score-display {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin: 2rem 0;
+        }
+
+        .retry-btn {
+            padding: 1rem 3rem;
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Achievements */
+        #achievements {
+            background: var(--primary);
+        }
+
+        .light-mode #achievements {
+            background: #F5F7FA;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border: 2px solid #444;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+        }
+
+        .light-mode .badge {
+            background: #FFFFFF;
+        }
+
+        .badge.unlocked {
+            border-color: var(--secondary);
+            opacity: 1;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            animation: badgeGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+        }
+
+        .badge-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge.unlocked .badge-icon {
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .badge-name {
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .light-mode .badge-name {
+            color: #1A1A2E;
+        }
+
+        .badge.unlocked .badge-name {
+            color: var(--secondary);
+        }
+
+        .share-btn {
+            display: block;
+            margin: 3rem auto 0;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--accent-red), #FF4444);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .share-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 3px solid var(--secondary);
+        }
+
+        .light-mode footer {
+            background: #FFFFFF;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--secondary);
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+            color: #FFD700;
+        }
+
+        .footer-text {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .uae-decoration {
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .typewriter {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .flip-card {
+                height: 200px;
+            }
+
+            .roles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">🇦🇪</div>
+            <span>Frontliner Hub</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#wall">Thank You Wall</a></li>
+            <li><a href="#facts">Facts</a></li>
+            <li><a href="#roles">Careers</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i data-lucide="sun" id="theme-icon"></i>
+                <span id="theme-text">Light</span>
+            </button>
+            <button class="hamburger" onclick="toggleMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <canvas id="particles-canvas"></canvas>
+        <div class="skyline">
+            <div class="building"></div>
+            <div class="building"></div>
+            <div class="building"></div>
+            <div class="building"></div>
+            <div class="building"></div>
+            <div class="building"></div>
+            <div class="building"></div>
+            <div class="building"></div>
+            <div class="building"></div>
+            <div class="building"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Thank You, UAE Frontliners!</h1>
+            <p class="typewriter">Your courage keeps our nation safe</p>
+            <a href="#wall" class="cta-btn">Share Your Gratitude</a>
+        </div>
+    </section>
+
+    <!-- Thank You Wall -->
+    <section id="wall">
+        <h2 class="section-title reveal">Appreciation Wall</h2>
+        <div class="wall-grid" id="wall-grid">
+            <div class="appreciation-card" style="animation-delay: 0s;">
+                <div class="card-author">Ahmed Al-Rashid</div>
+                <div class="card-message">"To all the doctors and nurses working tirelessly - you are the real heroes. Thank you for saving lives every day!"</div>
+            </div>
+            <div class="appreciation-card" style="animation-delay: 0.2s;">
+                <div class="card-author">Fatima Mohammed</div>
+                <div class="card-message">"Our police force keeps us safe day and night. Forever grateful for your sacrifice and dedication to our safety."</div>
+            </div>
+            <div class="appreciation-card" style="animation-delay: 0.4s;">
+                <div class="card-author">Khalid Ibrahim</div>
+                <div class="card-message">"Firefighters and paramedics - you run toward danger when everyone runs away. You are our angels in uniform!"</div>
+            </div>
+            <div class="appreciation-card" style="animation-delay: 0.6s;">
+                <div class="card-author">Aisha Al-Zahra</div>
+                <div class="card-message">"Civil Defense heroes - your vigilance protects our homes and businesses. Thank you for your unwavering service!"</div>
+            </div>
+        </div>
+        <div class="wall-form reveal">
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="author-name" placeholder="Enter your name" maxlength="50">
+            </div>
+            <div class="form-group">
+                <label>Your Message</label>
+                <textarea id="message-text" rows="4" placeholder="Write your message of gratitude..." maxlength="200"></textarea>
+                <div class="char-counter"><span id="char-count">0</span>/200</div>
+            </div>
+            <button class="submit-btn" onclick="addMessage()">Post Message</button>
+        </div>
+    </section>
+
+    <!-- Frontliner Facts -->
+    <section id="facts">
+        <h2 class="section-title reveal">Frontliner Facts</h2>
+        <div class="flip-cards">
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i data-lucide="stethoscope" size="48"></i>
+                        <h3>Doctors</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>UAE Medical Heroes</h4>
+                        <p>Over 15,000 doctors serve in UAE hospitals, providing world-class healthcare. Many have pioneered innovative treatments and participated in groundbreaking medical research.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i data-lucide="heart-pulse" size="48"></i>
+                        <h3>Nurses</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>Compassionate Caregivers</h4>
+                        <p>UAE's nursing staff exceeds 30,000 dedicated professionals. They provide round-the-clock care, with some serving in ICUs for over 12 hours straight during emergencies.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i data-lucide="shield" size="48"></i>
+                        <h3>Police</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>Guardians of Safety</h4>
+                        <p>UAE Police force comprises over 60,000 officers. They maintain one of the world's lowest crime rates and provide 24/7 security across all emirates.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i data-lucide="flame" size="48"></i>
+                        <h3>Firefighters</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>Braving the Flames</h4>
+                        <p>Civil Defense teams respond to over 100,000 emergency calls annually. Their average response time is under 8 minutes, saving countless lives and properties.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i data-lucide="ambulance" size="48"></i>
+                        <h3>Paramedics</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>First Response Heroes</h4>
+                        <p>Over 5,000 paramedics serve across UAE. They handle medical emergencies ranging from trauma care to critical life-support, with specialized teams for airambulance services.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i data-lucide="shield-check" size="48"></i>
+                        <h3>Civil Defense</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>Disaster Response Experts</h4>
+                        <p>Civil Defense forces conduct over 50,000 safety inspections annually. They manage disaster response protocols and educate communities on emergency preparedness.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Roles Explorer -->
+    <section id="roles">
+        <h2 class="section-title reveal">Emergency Career Paths</h2>
+        <div class="roles-grid">
+            <div class="role-card" onclick="openModal('doctor')">
+                <div class="role-icon"><i data-lucide="stethoscope"></i></div>
+                <h3>Emergency Medicine</h3>
+                <p>Save lives in high-pressure trauma situations</p>
+                <button class="explore-btn">Explore Role</button>
+            </div>
+            <div class="role-card" onclick="openModal('nurse')">
+                <div class="role-icon"><i data-lucide="heart-pulse"></i></div>
+                <h3>Emergency Nursing</h3>
+                <p>Provide critical care around the clock</p>
+                <button class="explore-btn">Explore Role</button>
+            </div>
+            <div class="role-card" onclick="openModal('police')">
+                <div class="role-icon"><i data-lucide="shield"></i></div>
+                <h3>Emergency Police</h3>
+                <p>Protect and serve in critical situations</p>
+                <button class="explore-btn">Explore Role</button>
+            </div>
+            <div class="role-card" onclick="openModal('fire')">
+                <div class="role-icon"><i data-lucide="flame"></i></div>
+                <h3>Fire & Rescue</h3>
+                <p>Combat fires and perform rescues</p>
+                <button class="explore-btn">Explore Role</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="role-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2 id="modal-title" style="color: var(--secondary); margin-bottom: 1.5rem;"></h2>
+            <div class="modal-section">
+                <h4><i data-lucide="file-text" style="vertical-align: middle; margin-right: 8px;"></i>Role Description</h4>
+                <p id="modal-desc"></p>
+            </div>
+            <div class="modal-section">
+                <h4><i data-lucide="briefcase" style="vertical-align: middle; margin-right: 8px;"></i>Daily Duties</h4>
+                <ul id="modal-duties"></ul>
+            </div>
+            <div class="modal-section">
+                <h4><i data-lucide="award" style="vertical-align: middle; margin-right: 8px;"></i>Required Skills</h4>
+                <ul id="modal-skills"></ul>
+            </div>
+            <div class="modal-section">
+                <h4><i data-lucide="trending-up" style="vertical-align: middle; margin-right: 8px;"></i>Career Path</h4>
+                <p id="modal-career"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <section id="quiz">
+        <h2 class="section-title reveal">Test Your Knowledge</h2>
+        <div class="quiz-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="quiz-progress"></div>
+            </div>
+            <div id="quiz-content">
+                <div class="question" id="question-text"></div>
+                <div class="options" id="options-container"></div>
+                <button class="next-btn" id="next-btn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+            </div>
+            <div class="results" id="quiz-results">
+                <h3 style="color: var(--secondary);">Quiz Complete!</h3>
+                <div class="score-display" id="score-display">0/5</div>
+                <p id="result-message"></p>
+                <button class="retry-btn" onclick="restartQuiz()">Try Again</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements">
+        <h2 class="section-title reveal">Your Achievements</h2>
+        <div class="badges-grid" id="badges-grid"></div>
+        <button class="share-btn" onclick="shareAchievements()">
+            <i data-lucide="share-2" style="vertical-align: middle; margin-right: 8px;"></i>Share Achievements
+        </button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i data-lucide="facebook"></i></a>
+            <a href="#"><i data-lucide="twitter"></i></a>
+            <a href="#"><i data-lucide="instagram"></i></a>
+            <a href="#"><i data-lucide="linkedin"></i></a>
+        </div>
+        <p class="footer-text">Dedicated to all UAE Frontliners</p>
+        <p class="footer-text">Made with ❤️ for our heroes</p>
+        <div class="uae-decoration">🇦🇪 🇦🇪 🇦🇪</div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Theme toggle
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const themeText = document.getElementById('theme-text');
+            const themeIcon = document.getElementById('theme-icon');
+            if (document.body.classList.contains('light-mode')) {
+                themeText.textContent = 'Dark';
+                themeIcon.setAttribute('data-lucide', 'moon');
+            } else {
+                themeText.textContent = 'Light';
+                themeIcon.setAttribute('data-lucide', 'sun');
+            }
+            lucide.createIcons();
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // Particle effect
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        for (let i = 0; i < 100; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 3,
+                speedX: (Math.random() - 0.5) * 2,
+                speedY: (Math.random() - 0.5) * 2,
+                color: Math.random() > 0.5 ? '#D4AF37' : '#FFD700'
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        window.addEventListener('scroll', () => {
+            revealElements.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        });
+
+        // Character counter
+        const messageText = document.getElementById('message-text');
+        const charCount = document.getElementById('char-count');
+        messageText.addEventListener('input', () => {
+            charCount.textContent = messageText.value.length;
+        });
+
+        // Add message to wall
+        function addMessage() {
+            const name = document.getElementById('author-name').value;
+            const message = document.getElementById('message-text').value;
+            
+            if (!name || !message) {
+                alert('Please fill in both fields');
+                return;
+            }
+
+            const grid = document.getElementById('wall-grid');
+            const card = document.createElement('div');
+            card.className = 'appreciation-card';
+            card.style.animationDelay = Math.random() * 0.5 + 's';
+            card.innerHTML = `
+                <div class="card-author">${name}</div>
+                <div class="card-message">"${message}"</div>
+            `;
+            grid.insertBefore(card, grid.firstChild);
+
+            document.getElementById('author-name').value = '';
+            document.getElementById('message-text').value = '';
+            charCount.textContent = '0';
+        }
+
+        // Flip card toggle
+        function toggleFlip(card) {
+            card.classList.toggle('flipped');
+        }
+
+        // Role modal data
+        const roleData = {
+            doctor: {
+                title: 'Emergency Medicine Doctor',
+                desc: 'Emergency medicine doctors provide immediate care to patients with acute illnesses or injuries. They work in high-pressure environments making critical decisions quickly.',
+                duties: ['Assess and treat emergency patients', 'Order diagnostic tests', 'Manage trauma cases', 'Coordinate with specialists', 'Lead emergency teams'],
+                skills: ['Critical thinking', 'Quick decision making', 'Excellent communication', 'Stress management', 'Technical medical knowledge'],
+                career: 'Resident → Emergency Medicine Fellow → Attending Physician → Emergency Department Chief'
+            },
+            nurse: {
+                title: 'Emergency Room Nurse',
+                desc: 'Emergency nurses provide rapid assessment and treatment to patients in emergency settings. They work alongside doctors to deliver life-saving care.',
+                duties: ['Triage incoming patients', 'Administer medications', 'Monitor vital signs', 'Assist in procedures', 'Document patient care'],
+                skills: ['Multi-tasking', 'Attention to detail', 'Compassion', 'Physical stamina', 'Technical nursing skills'],
+                career: 'Staff Nurse → Charge Nurse → Nurse Manager → Director of Emergency Services'
+            },
+            police: {
+                title: 'Emergency Police Officer',
+                desc: 'Emergency police officers respond to critical incidents, maintain public safety, and enforce laws during emergencies and disasters.',
+                duties: ['Respond to emergencies', 'Conduct investigations', 'Patrol designated areas', 'Apprehend suspects', 'Coordinate with other agencies'],
+                skills: ['Physical fitness', 'Problem solving', 'Communication', 'Conflict resolution', 'Legal knowledge'],
+                career: 'Officer → Detective → Sergeant → Lieutenant → Commander'
+            },
+            fire: {
+                title: 'Firefighter & Rescue Specialist',
+                desc: 'Firefighters respond to fires, perform rescues, and handle hazardous materials. They protect lives and property in emergency situations.',
+                duties: ['Fire suppression', 'Search and rescue', 'Hazardous material handling', 'Fire prevention inspections', 'Community education'],
+                skills: ['Physical strength', 'Teamwork', 'Technical rescue training', 'Leadership', 'Equipment operation'],
+                career: 'Firefighter → Engineer → Lieutenant → Captain → Battalion Chief'
+            }
+        };
+
+        function openModal(role) {
+            const data = roleData[role];
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-desc').textContent = data.desc;
+            document.getElementById('modal-duties').innerHTML = data.duties.map(d => `<li>${d}</li>`).join('');
+            document.getElementById('modal-skills').innerHTML = data.skills.map(s => `<li>${s}</li>`).join('');
+            document.getElementById('modal-career').textContent = data.career;
+            document.getElementById('role-modal').classList.add('active');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('role-modal').classList.remove('active');
+        }
+
+        document.getElementById('role-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'role-modal') closeModal();
+        });
+
+        // Quiz functionality
+        const questions = [
+            {
+                question: 'How many doctors serve in UAE hospitals?',
+                options: ['Over 10,000', 'Over 15,000', 'Over 20,000', 'Over 25,000'],
+                correct: 1
+            },
+            {
+                question: 'What is the average response time for UAE Civil Defense?',
+                options: ['Under 5 minutes', 'Under 8 minutes', 'Under 12 minutes', 'Under 15 minutes'],
+                correct: 1
+            },
+            {
+                question: 'Which frontliner category exceeds 30,000 professionals in UAE?',
+                options: ['Police Officers', 'Nurses', 'Firefighters', 'Paramedics'],
+                correct: 1
+            },
+            {
+                question: 'How many emergency calls does UAE Civil Defense respond to annually?',
+                options: ['Over 50,000', 'Over 75,000', 'Over 100,000', 'Over 150,000'],
+                correct: 2
+            },
+            {
+                question: 'What is one of the main duties of paramedics in UAE?',
+                options: ['Fire prevention', 'Traffic control', 'Critical life-support', 'Community education'],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('quiz-progress').style.width = ((currentQuestion + 1) / questions.length * 100) + '%';
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('div');
+                btn.className = 'option';
+                btn.textContent = opt;
+                btn.onclick = () => selectOption(i, btn);
+                container.appendChild(btn);
+            });
+            
+            document.getElementById('next-btn').style.display = 'none';
+            selectedOption = null;
+        }
+
+        function selectOption(index, btn) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(o => o.classList.remove('selected', 'correct', 'wrong'));
+            btn.classList.add('selected');
+            selectedOption = index;
+            document.getElementById('next-btn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            if (selectedOption === questions[currentQuestion].correct) {
+                score++;
+                document.querySelectorAll('.option')[selectedOption].classList.add('correct');
+            } else if (selectedOption !== null) {
+                document.querySelectorAll('.option')[selectedOption].classList.add('wrong');
+                document.querySelectorAll('.option')[questions[currentQuestion].correct].classList.add('correct');
+            }
+            
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1000);
+        }
+
+        function showResults() {
+            document.getElementById('quiz-content').style.display = 'none';
+            document.getElementById('quiz-results').classList.add('show');
+            document.getElementById('score-display').textContent = score + '/' + questions.length;
+            
+            const messages = [
+                'Keep learning about our heroes!',
+                'Good job! You know your frontliners!',
+                'Great work! You really appreciate UAE heroes!',
+                'Perfect score! You are a frontliner expert!'
+            ];
+            document.getElementById('result-message').textContent = messages[score];
+            
+            unlockBadge(score);
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-content').style.display = 'block';
+            document.getElementById('quiz-results').classList.remove('show');
+            loadQuestion();
+        }
+
+        // Badges system
+        const badges = [
+            { id: 'quiz1', name: 'Quiz Beginner', icon: '🌟', requirement: 1 },
+            { id: 'quiz2', name: 'Quiz Pro', icon: '⭐', requirement: 2 },
+            { id: 'quiz3', name: 'Quiz Expert', icon: '🌟', requirement: 3 },
+            { id: 'quiz4', name: 'Quiz Master', icon: '🏆', requirement: 4 },
+            { id: 'quiz5', name: 'Frontliner Champion', icon: '👑', requirement: 5 }
+        ];
+
+        function loadBadges() {
+            const grid = document.getElementById('badges-grid');
+            const earnedBadges = JSON.parse(localStorage.getItem('badges') || '[]');
+            
+            grid.innerHTML = '';
+            badges.forEach(badge => {
+                const earned = earnedBadges.includes(badge.id);
+                const div = document.createElement('div');
+                div.className = 'badge ' + (earned ? 'unlocked' : '');
+                div.innerHTML = `
+                    <div class="badge-icon">${earned ? badge.icon : '🔒'}</div>
+                    <div class="badge-name">${badge.name}</div>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        function unlockBadge(score) {
+            const earnedBadges = JSON.parse(localStorage.getItem('badges') || '[]');
+            badges.forEach(badge => {
+                if (score >= badge.requirement && !earnedBadges.includes(badge.id)) {
+                    earnedBadges.push(badge.id);
+                }
+            });
+            localStorage.setItem('badges', JSON.stringify(earnedBadges));
+            loadBadges();
+        }
+
+        function shareAchievements() {
+            const earnedBadges = JSON.parse(localStorage.getItem('badges') || '[]');
+            const count = earnedBadges.length;
+            alert(`You have earned ${count} out of ${badges.length} badges on the Frontliner Appreciation Hub! Share this with your friends!`);
+        }
+
+        // Initialize
+        loadQuestion();
+        loadBadges();
+    </script>
+</body>
+</html>
